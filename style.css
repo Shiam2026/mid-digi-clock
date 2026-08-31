@@ -1,0 +1,257 @@
+/* Dark Theme Variables & Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: linear-gradient(135deg, #090e17 0%, #111a2e 100%);
+  color: #e2e8f0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating Emojis Animation */
+.floating-emojis span {
+  position: absolute;
+  bottom: -50px;
+  left: var(--x);
+  animation: floatUp 10s infinite linear;
+  animation-delay: var(--d);
+  opacity: 0.15; /* ডার্ক থিমের সাথে মানানসই করতে অপাসিটি কমানো হয়েছে */
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Glassmorphism Card (Dark Mode) */
+.card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 35px;
+  border-radius: 20px;
+  width: 380px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 10;
+}
+
+h2 {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  color: #ffffff;
+  font-weight: 700;
+}
+.label {
+  font-size: 13px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Inputs */
+.input-group {
+  background: rgba(30, 41, 59, 0.8);
+  padding: 12px 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.3s;
+}
+.input-group:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
+}
+input[type="text"],
+input[type="datetime-local"] {
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  width: 100%;
+  font-size: 14px;
+  outline: none;
+  font-weight: 500;
+  color-scheme: dark; /* ক্যালেন্ডার পপআপ ডার্ক করার জন্য */
+}
+
+/* Color Picker */
+.color-group {
+  cursor: pointer;
+}
+input[type="color"] {
+  background: none;
+  border: none;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+.color-hex {
+  margin-left: 15px;
+  font-family: monospace;
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* Preset Colors */
+.preset-colors {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: space-between;
+}
+.color-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.color-btn:hover {
+  transform: scale(1.15);
+  border-color: white;
+}
+
+/* Range Slider */
+input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #8b5cf6;
+  height: 6px;
+  border-radius: 5px;
+  background: #334155;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: 5px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #8b5cf6;
+  border-radius: 50%;
+  transition: 0.2s;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Main Button */
+.btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  color: white;
+  border: none;
+  padding: 15px;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(124, 58, 237, 0.5);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Status Text */
+.status {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+  font-weight: bold;
+  min-height: 18px;
+  transition: 0.3s;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #475569;
+  transition: 0.4s;
+  border-radius: 34px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+input:checked + .slider {
+  background-color: #8b5cf6;
+}
+input:checked + .slider:before {
+  transform: translateX(24px);
+}

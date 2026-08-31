@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Clock Control</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Floating Emojis Background -->
+    <!-- Floating Emojis Background (Increased Quantity) -->
+    <div class="floating-emojis">
+      <span style="--d: 0s; --x: 5vw; font-size: 22px">⏰</span>
+      <span style="--d: 2s; --x: 15vw; font-size: 30px">✨</span>
+      <span style="--d: 4s; --x: 25vw; font-size: 25px">💡</span>
+      <span style="--d: 1s; --x: 35vw; font-size: 20px">🚀</span>
+      <span style="--d: 5s; --x: 45vw; font-size: 28px">🎨</span>
+      <span style="--d: 3s; --x: 55vw; font-size: 24px">🔔</span>
+      <span style="--d: 6s; --x: 65vw; font-size: 26px">⭐</span>
+      <span style="--d: 2.5s; --x: 75vw; font-size: 22px">🔥</span>
+      <span style="--d: 4.5s; --x: 85vw; font-size: 32px">🌙</span>
+      <span style="--d: 1.5s; --x: 95vw; font-size: 25px">⚡</span>
+      <span style="--d: 3.5s; --x: 10vw; font-size: 22px">🤖</span>
+      <span style="--d: 0.5s; --x: 30vw; font-size: 27px">⏳</span>
+      <span style="--d: 7s; --x: 50vw; font-size: 21px">🌈</span>
+      <span style="--d: 2.2s; --x: 70vw; font-size: 29px">🎵</span>
+      <span style="--d: 5.5s; --x: 90vw; font-size: 23px">🛠️</span>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>🕒 মাঝের ঘরের ঘড়ি</span>
+        <label class="switch">
+          <input type="checkbox" id="powerBtn" checked onchange="syncClock()" />
+          <span class="slider"></span>
+        </label>
+      </h2>
+
+      <div class="label">🌐 Clock IP Address</div>
+      <div class="input-group">
+        <input
+          type="text"
+          id="espIp"
+          value="192.168.0.100"
+          placeholder="e.g. 192.168.0.100"
+        />
+      </div>
+
+      <div class="label">🎨 Clock Color</div>
+      <div class="input-group color-group">
+        <input
+          type="color"
+          id="colorPicker"
+          value="#00ffff"
+          onchange="syncClock()"
+        />
+        <span class="color-hex" id="hexVal">#00ffff</span>
+      </div>
+
+      <!-- New Feature: Preset Colors -->
+      <div class="preset-colors">
+        <button
+          class="color-btn"
+          style="background: #ff0040"
+          onclick="setPresetColor('#ff0040')"
+        ></button>
+        <button
+          class="color-btn"
+          style="background: #00ffaa"
+          onclick="setPresetColor('#00ffaa')"
+        ></button>
+        <button
+          class="color-btn"
+          style="background: #0088ff"
+          onclick="setPresetColor('#0088ff')"
+        ></button>
+        <button
+          class="color-btn"
+          style="background: #ffaa00"
+          onclick="setPresetColor('#ffaa00')"
+        ></button>
+        <button
+          class="color-btn"
+          style="background: #e600ff"
+          onclick="setPresetColor('#e600ff')"
+        ></button>
+      </div>
+
+      <div class="label">☀️ Brightness (<span id="brightVal">25</span>%)</div>
+      <input
+        type="range"
+        id="brightness"
+        min="0"
+        max="255"
+        value="60"
+        oninput="updateUI()"
+        onchange="syncClock()"
+      />
+
+      <div class="label">🔔 Set Alarm</div>
+      <div class="input-group">
+        <input type="datetime-local" id="alarmTime" onchange="syncClock()" />
+      </div>
+
+      <button class="btn" id="syncBtn" onclick="syncClock()">
+        ✨ Sync Clock
+      </button>
+      <div id="statusMessage" class="status"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
